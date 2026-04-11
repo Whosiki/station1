@@ -1,7 +1,14 @@
 allowed=set("123")
 userchoice="4"
-while set(userchoice)-allowed or int(userchoice)>3 or int(userchoice)<1:
+while True:
     userchoice = input("Choose the story [1-3]: ")
+    try:
+        intuserchoice=int(userchoice)
+    except ValueError:
+        continue
+    if set(userchoice)-allowed or intuserchoice>3 or intuserchoice<1:
+        continue
+    break
 ui=[]
 if int(userchoice)==1:
     uv=["Number","Measure of time","Mode of Transportation","Adjective","Adjective","Noun","Color","Part of the Body","Verb","Number","Noun","Noun","Part of the Body","Verb","Noun","Adjective","Silly Word","Noun"]
