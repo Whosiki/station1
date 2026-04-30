@@ -18,7 +18,18 @@ elif int(userchoice)==3:
     uv=["Proper Noun","Person’s Name","Adjective","Color","Animal","Place","Adjective","Magical","Creature","Plural","Adjective","Magical Creature","Plural","Room in a House","Noun","Noun","Noun","Plural","Adjective","Noun","Plural","Number","Measure of time","Verb","Adjective Noun"]
 counter=len(uv)
 while counter>0:
-    answer=input(f"Input {uv[len(uv)-counter]}: ")
+    while True:
+        answer=input(f"Input {uv[len(uv)-counter]}: ")
+        if not answer:
+            print("Blank input! Try again.")
+            continue
+        if uv[len(uv)-counter]=="Number":
+            try:
+                answer=int(answer)
+            except ValueError:
+                print("Not a Number! Try again.")
+            else:
+                break
     ui.append(answer)
     counter-=1
 if int(userchoice)==1:
