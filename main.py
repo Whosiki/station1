@@ -30,6 +30,11 @@ while counter>0:
                 print("Not a Number! Try again.")
             else:
                 break
+        elif not set(answer)-set("1234567890"):
+            print("Numeric input! Try again.")
+        else:
+            break
+
     ui.append(answer)
     counter-=1
 if int(userchoice)==1:
